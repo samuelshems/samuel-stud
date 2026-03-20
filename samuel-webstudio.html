@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samuel Shemisi — WebStudio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f3ee;
+    --cream: #ede9e0;
+    --gold: #c8a96e;
+    --gold-light: #e8d4a8;
+    --accent: #1a1a2e;
+    --mid: #2a2a2a;
+    --soft: #888;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 10px; height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.3s ease;
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    backdrop-filter: blur(12px);
+    background: rgba(10,10,10,0.6);
+    border-bottom: 1px solid rgba(200,169,110,0.1);
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .logo span { color: var(--gold); }
+
+  nav ul {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  nav a {
+    color: var(--soft);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  nav a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold) !important;
+    color: var(--black) !important;
+    padding: 0.6rem 1.4rem;
+    border-radius: 2px;
+    font-weight: 500;
+    transition: opacity 0.3s !important;
+  }
+  .nav-cta:hover { opacity: 0.85 !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 4rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 50%, rgba(200,169,110,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 30% 40% at 20% 80%, rgba(200,169,110,0.04) 0%, transparent 50%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(200,169,110,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,169,110,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3.5rem, 8vw, 8rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    max-width: 900px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.5s forwards;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    margin-top: 2rem;
+    font-size: 1.1rem;
+    color: var(--soft);
+    max-width: 480px;
+    line-height: 1.6;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.7s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.9s forwards;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    cursor: none;
+    text-decoration: none;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    padding: 1rem 2rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    cursor: none;
+    text-decoration: none;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-number {
+    position: absolute;
+    right: 4rem;
+    bottom: 5rem;
+    text-align: right;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.1s forwards;
+  }
+  .hero-number .big {
+    font-family: 'Syne', sans-serif;
+    font-size: 5rem;
+    font-weight: 800;
+    color: rgba(200,169,110,0.12);
+    line-height: 1;
+  }
+  .hero-number .label {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: var(--soft);
+    text-transform: uppercase;
+  }
+
+  /* TICKER */
+  .ticker {
+    background: var(--gold);
+    color: var(--black);
+    padding: 0.8rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 25s linear infinite;
+  }
+  .ticker span {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin: 0 2rem;
+  }
+  .ticker span::before {
+    content: '✦';
+    margin-right: 2rem;
+  }
+
+  /* SECTION */
+  section { padding: 7rem 4rem; }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    margin-top: 4rem;
+    background: rgba(200,169,110,0.1);
+    border: 1px solid rgba(200,169,110,0.1);
+  }
+
+  .service-card {
+    background: var(--black);
+    padding: 3rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover { background: rgba(200,169,110,0.03); }
+
+  .service-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: rgba(200,169,110,0.12);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .service-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .service-card p {
+    color: var(--soft);
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  .service-price {
+    margin-top: 1.5rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  /* PRICING */
+  #pricing { background: #0e0e0e; }
+
+  .pricing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+
+  .pricing-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .plan-card {
+    border: 1px solid rgba(200,169,110,0.15);
+    padding: 2.5rem;
+    border-radius: 4px;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .plan-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+
+  .plan-card.featured {
+    border-color: var(--gold);
+    background: rgba(200,169,110,0.04);
+  }
+
+  .plan-badge {
+    position: absolute;
+    top: -12px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--black);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 0.3rem 1rem;
+    border-radius: 100px;
+  }
+
+  .plan-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .plan-price {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .plan-price sup { font-size: 1.2rem; vertical-align: top; margin-top: 0.6rem; display: inline-block; }
+
+  .plan-period {
+    font-size: 0.8rem;
+    color: var(--soft);
+    margin-bottom: 2rem;
+  }
+
+  .plan-features {
+    list-style: none;
+    margin-bottom: 2rem;
+  }
+  .plan-features li {
+    font-size: 0.875rem;
+    color: var(--soft);
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    gap: 0.6rem;
+  }
+  .plan-features li::before { content: '✓'; color: var(--gold); flex-shrink: 0; }
+
+  .plan-cta {
+    display: block;
+    text-align: center;
+    padding: 0.9rem;
+    border: 1px solid rgba(200,169,110,0.3);
+    border-radius: 2px;
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    transition: background 0.3s, color 0.3s;
+  }
+  .plan-cta:hover, .plan-card.featured .plan-cta {
+    background: var(--gold);
+    color: var(--black);
+    border-color: var(--gold);
+  }
+
+  /* FREE OFFER BANNER */
+  .free-banner {
+    background: var(--gold);
+    color: var(--black);
+    padding: 3rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .free-banner h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+    max-width: 600px;
+  }
+
+  .free-banner .btn-dark {
+    background: var(--black);
+    color: var(--white);
+    padding: 1rem 2.5rem;
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    border-radius: 2px;
+    white-space: nowrap;
+    transition: opacity 0.2s;
+    flex-shrink: 0;
+  }
+  .free-banner .btn-dark:hover { opacity: 0.8; }
+
+  /* PROCESS */
+  .process-list {
+    margin-top: 4rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid rgba(200,169,110,0.1);
+  }
+
+  .process-step {
+    padding: 2.5rem;
+    border-right: 1px solid rgba(200,169,110,0.1);
+    position: relative;
+  }
+  .process-step:last-child { border-right: none; }
+
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .process-step h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+
+  .process-step p {
+    font-size: 0.875rem;
+    color: var(--soft);
+    line-height: 1.6;
+  }
+
+  /* WHY ME */
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+    margin-top: 4rem;
+  }
+
+  .why-left h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+  }
+
+  .why-left p {
+    color: var(--soft);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 3rem;
+    margin-top: 2.5rem;
+  }
+
+  .stat-item .num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-item .label {
+    font-size: 0.8rem;
+    color: var(--soft);
+    margin-top: 0.3rem;
+  }
+
+  .why-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .why-card {
+    background: #111;
+    border: 1px solid rgba(200,169,110,0.08);
+    padding: 1.8rem;
+    border-radius: 4px;
+    transition: border-color 0.3s;
+  }
+  .why-card:hover { border-color: rgba(200,169,110,0.3); }
+
+  .why-card .icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .why-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .why-card p {
+    font-size: 0.8rem;
+    color: var(--soft);
+    line-height: 1.6;
+  }
+
+  /* CONTACT */
+  #contact { background: #0e0e0e; }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    margin-top: 4rem;
+  }
+
+  .contact-left h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-left p {
+    color: var(--soft);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    max-width: 380px;
+  }
+
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-item {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    font-size: 0.9rem;
+    color: var(--soft);
+  }
+  .contact-item .icon { color: var(--gold); font-size: 1.1rem; }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+
+  .form-group label {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--soft);
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(200,169,110,0.15);
+    color: var(--white);
+    padding: 0.9rem 1.2rem;
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.3s;
+    resize: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+
+  .form-group select option { background: #111; }
+
+  .submit-btn {
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 1rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    border-radius: 2px;
+    cursor: none;
+    transition: opacity 0.2s, transform 0.2s;
+    text-align: center;
+  }
+  .submit-btn:hover { opacity: 0.85; transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid rgba(200,169,110,0.1);
+    padding: 2.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p { font-size: 0.8rem; color: var(--soft); }
+
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a {
+    font-size: 0.8rem;
+    color: var(--soft);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* Section headings */
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .section-title em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    nav ul { display: none; }
+    section { padding: 4rem 2rem; }
+    .hero { padding: 0 2rem 4rem; }
+    .services-grid, .pricing-grid, .process-list,
+    .why-grid, .contact-grid { grid-template-columns: 1fr; }
+    .hero-number { display: none; }
+    .free-banner { flex-direction: column; text-align: center; padding: 2.5rem 2rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+    .pricing-header { flex-direction: column; align-items: flex-start; }
+    .why-right { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Samuel <span>Studio</span></a>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Free Site</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-eyebrow">Web Design Studio — Belgium</div>
+  <h1>Websites that<br><em>attract clients</em><br>for you.</h1>
+  <p class="hero-sub">Professional websites built for local businesses in Belgium. Your first month is completely free — no risk, no commitment.</p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Get Your Free Website →</a>
+    <a href="#pricing" class="btn-outline">See Pricing</a>
+  </div>
+  <div class="hero-number">
+    <div class="big">1M°</div>
+    <div class="label">First month free</div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>Web Design</span>
+    <span>Mobile Friendly</span>
+    <span>Online Booking</span>
+    <span>AI Assistant</span>
+    <span>Local Business</span>
+    <span>Belgium</span>
+    <span>Fast Delivery</span>
+    <span>Web Design</span>
+    <span>Mobile Friendly</span>
+    <span>Online Booking</span>
+    <span>AI Assistant</span>
+    <span>Local Business</span>
+    <span>Belgium</span>
+    <span>Fast Delivery</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label reveal">What I build</div>
+  <div class="section-title reveal">Professional sites for<br><em>every business.</em></div>
+  <p class="reveal" style="color:var(--soft);margin-top:1rem;font-size:0.95rem;max-width:600px;line-height:1.7">All websites below are <strong style="color:var(--white)">one-time fees</strong> — you own your site outright. No maintenance or hosting included. Want ongoing support? Add a <a href="#pricing" style="color:var(--gold);text-decoration:none">monthly plan</a> anytime.</p>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <h3>Starter Website</h3>
+      <p>Clean, modern single-page website presenting your business. Includes contact form, map, and mobile-friendly design. Perfect to get started fast.</p>
+      <div class="service-price">300 € — one-time</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">02</div>
+      <h3>Business Website</h3>
+      <p>Multi-page professional site with online booking, WhatsApp button, and Google optimization. Built to convert visitors into real clients.</p>
+      <div class="service-price">500 € — one-time</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">03</div>
+      <h3>AI-Powered Site</h3>
+      <p>Everything in Business, plus an intelligent chat assistant that answers customer questions 24/7 and handles appointment booking automatically.</p>
+      <div class="service-price">800 € — one-time</div>
+    </div>
+  </div>
+</section>
+
+<!-- FREE BANNER -->
+<div class="free-banner reveal">
+  <h2>Your first month completely free. No credit card needed.</h2>
+  <a href="#contact" class="btn-dark">Claim Your Free Site →</a>
+</div>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="pricing-header">
+    <div>
+      <div class="section-label reveal">Monthly maintenance plans</div>
+      <h2 class="reveal">Keep your site<br><span style="color:var(--gold)">running</span><br>smoothly.</h2>
+    </div>
+    <p class="reveal" style="color:var(--soft);max-width:280px;font-size:0.9rem;line-height:1.7;text-align:right">These plans cover hosting, updates, and support after your site is built. Add one to any one-time package — or subscribe later. Cancel anytime.</p>
+  </div>
+  <div class="pricing-grid" style="grid-template-columns: repeat(2, 1fr); max-width: 780px;">
+    <div class="plan-card reveal">
+      <div class="plan-name">Basic Maintenance</div>
+      <div class="plan-price"><sup>€</sup>14<span style="font-size:1.5rem">.99</span></div>
+      <div class="plan-period">/ month — maintenance only</div>
+      <ul class="plan-features">
+        <li>Website hosting included</li>
+        <li>Basic security & updates</li>
+        <li>Small text changes</li>
+        <li>Email support</li>
+        <li style="color:rgba(136,136,136,0.4);text-decoration:line-through">Domain name not included</li>
+      </ul>
+      <a href="#contact" class="plan-cta">Get Started</a>
+    </div>
+    <div class="plan-card featured reveal">
+      <div class="plan-badge">Most Popular</div>
+      <div class="plan-name">Pro Maintenance</div>
+      <div class="plan-price"><sup>€</sup>45</div>
+      <div class="plan-period">/ month — maintenance + domain</div>
+      <ul class="plan-features">
+        <li>Everything in Basic</li>
+        <li>Custom domain name included</li>
+        <li>AI chat assistant</li>
+        <li>Auto appointment booking</li>
+        <li>Priority support</li>
+      </ul>
+      <a href="#contact" class="plan-cta">Get Started</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-label reveal">How it works</div>
+  <div class="section-title reveal">4 steps to<br><em>go live.</em></div>
+  <div class="process-list">
+    <div class="process-step reveal">
+      <div class="step-num">Step 01</div>
+      <h3>Free Consultation</h3>
+      <p>We talk for 15 minutes. I understand your business, your goals, and what you need. No obligation at all.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">Step 02</div>
+      <h3>I Build Your Site</h3>
+      <p>Within 48–72 hours, I create your professional website. You review it and we adjust anything you want.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">Step 03</div>
+      <h3>One Month Free</h3>
+      <p>Your site goes live completely free for 30 days. See for yourself how many new clients you get.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">Step 04</div>
+      <h3>Choose Your Plan</h3>
+      <p>Happy with the results? Pick the plan that fits you. If not, you owe nothing. Zero risk.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY ME -->
+<section>
+  <div class="why-grid">
+    <div class="why-left">
+      <div class="section-label reveal">Why choose me</div>
+      <h2 class="reveal">Built for <em style="color:var(--gold)">local Belgian</em> businesses.</h2>
+      <p class="reveal">I specialize in creating websites that actually bring in clients — not just pretty pages. I work with hairdressers, barbers, restaurants, coaches, and local shops across Belgium.</p>
+      <p class="reveal" style="color:var(--soft)">As a young entrepreneur myself, I know how important every euro is. That's why my pricing is designed to make professional web presence accessible to any business.</p>
+      <div class="stats-row reveal">
+        <div class="stat-item">
+          <div class="num">48h</div>
+          <div class="label">Delivery time</div>
+        </div>
+        <div class="stat-item">
+          <div class="num">1M°</div>
+          <div class="label">Free trial</div>
+        </div>
+        <div class="stat-item">
+          <div class="num">0€</div>
+          <div class="label">To start</div>
+        </div>
+      </div>
+    </div>
+    <div class="why-right">
+      <div class="why-card reveal">
+        <div class="icon">⚡</div>
+        <h4>Fast Delivery</h4>
+        <p>Your site is ready in 48–72 hours. No waiting weeks.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="icon">📱</div>
+        <h4>Mobile First</h4>
+        <p>Perfectly designed for smartphones — where your clients are.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="icon">🤖</div>
+        <h4>AI Assistant</h4>
+        <p>Automatic replies and bookings even while you sleep.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="icon">🇧🇪</div>
+        <h4>Local & Trusted</h4>
+        <p>Based in Belgium, I speak your language and know your market.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-left">
+      <div class="section-label reveal">Contact</div>
+      <h2 class="reveal">Let's build<br>your site<br><em style="color:var(--gold)">together.</em></h2>
+      <p class="reveal">Fill in the form and I'll get back to you within 24 hours. Your first month is free — let's show you what a great website can do for your business.</p>
+      <div class="contact-info reveal">
+        <div class="contact-item"><span class="icon">📍</span> Belgium</div>
+        <div class="contact-item"><span class="icon">✉️</span> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="c2b4a7aeafa3bba3a1adacb6a3a1b682a5afa3abaeeca1adaf">[email&#160;protected]</a></div>
+        <div class="contact-item"><span class="icon">⚡</span> Response within 24h</div>
+        <div class="contact-item"><span class="icon">💬</span> French & English</div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="Jean Dupont">
+      </div>
+      <div class="form-group">
+        <label>Business Name</label>
+        <input type="text" placeholder="Salon Dupont">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="jean@salon.be">
+      </div>
+      <div class="form-group">
+        <label>Type of Business</label>
+        <select>
+          <option>Hairdresser / Barber</option>
+          <option>Restaurant / Café</option>
+          <option>Fitness / Sports</option>
+          <option>Beauty / Wellness</option>
+          <option>Freelancer / Independent</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message (optional)</label>
+        <textarea rows="3" placeholder="Tell me a bit about your business..."></textarea>
+      </div>
+      <button class="submit-btn" onclick="handleSubmit(this)">Request My Free Website →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Samuel Shemisi — WebStudio. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 5 + 'px';
+    cursor.style.top = my - 5 + 'px';
+  });
+
+  function animateRing() {
+    rx += (mx - rx - 18) * 0.12;
+    ry += (my - ry - 18) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'scale(2)';
+      ring.style.transform = 'scale(1.4)';
+      ring.style.opacity = '0.3';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'scale(1)';
+      ring.style.transform = 'scale(1)';
+      ring.style.opacity = '0.5';
+    });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Form submit via Formspree
+  async function handleSubmit(btn) {
+    const form = btn.closest('.contact-form');
+    const inputs = form.querySelectorAll('input[type="text"]');
+    const name = inputs[0]?.value.trim();
+    const business = inputs[1]?.value.trim();
+    const email = form.querySelector('input[type="email"]')?.value.trim();
+    const type = form.querySelector('select')?.value;
+    const message = form.querySelector('textarea')?.value.trim();
+
+    if (!name || !email) {
+      btn.textContent = '⚠ Please fill in your name and email.';
+      btn.style.background = '#7a3a2a';
+      btn.style.color = '#fff';
+      setTimeout(() => {
+        btn.textContent = 'Request My Free Website →';
+        btn.style.background = '';
+        btn.style.color = '';
+        btn.disabled = false;
+      }, 2500);
+      return;
+    }
+
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+
+    try {
+      const res = await fetch('https://formspree.io/f/xlgpvnrk', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ name, business, email, type, message })
+      });
+
+      if (res.ok) {
+        btn.textContent = '✓ Request sent! I\'ll contact you within 24h.';
+        btn.style.background = '#2d5a27';
+        btn.style.color = '#fff';
+        form.querySelectorAll('input, select, textarea').forEach(el => el.value = '');
+      } else {
+        throw new Error();
+      }
+    } catch {
+      btn.textContent = '✗ Something went wrong. Email me directly.';
+      btn.style.background = '#7a3a2a';
+      btn.style.color = '#fff';
+      btn.disabled = false;
+    }
+  }
+</script>
+</body>
+</html>
